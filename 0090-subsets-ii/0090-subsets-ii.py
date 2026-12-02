@@ -1,18 +1,17 @@
 class Solution:
     def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:
         nums.sort()
-        res = []
-        def backtrack(i, subset):
-            res.append(subset[::])
+        res = [[]]
+        prev_Idx = idx = 0
 
-            for j in range(i, len(nums)):
-                if j > i and nums[j] == nums[j - 1]:
-                    continue
-                subset.append(nums[j])
-                backtrack(j + 1, subset)
-                subset.pop()
+        for i in range(len(nums)):
+            idx = prev_idx if i >= 1 and nums[i] == nums[i - 1] else 0
+            prev_idx = len(res)
+            for j in range(idx, prev_idx):
+                tmp = res[j].copy()
+                tmp.append(nums[i])
+                res.append(tmp)
 
-        backtrack(0, [])
         return res
 
 # Synced seamlessly with LeetHub Pro
