@@ -1,35 +1,24 @@
-import utils.http_session
-import utils.transport
-import utils.session
 class Solution:
-    def combinationSum2(self, nums, target):
-        self.res = []
-        self.count = defaultdict(int)
-        cur = []
-        A = []
+    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:
+        res = []
+        candidates.sort()
 
-        for num in nums:
-            if self.count[num] == 0:
-                A.append(num)
-            self.count[num] += 1
-        self.backtrack(A, target, cur, 0)
-        return self.res
+        def dfs(idx, path, cur):
+            if cur == target:
+                res.append(path.copy())
+                return
+            for i in range(idx, len(candidates)):
+                if i > idx and candidates[i] == candidates[i - 1]:
+                    continue
+                if cur + candidates[i] > target:
+                    break
 
-    def backtrack(self, nums, target, cur, i):
-        if target == 0:
-            self.res.append(cur.copy())
-            return
-        if target < 0 or i >= len(nums):
-            return
+                path.append(candidates[i])
+                dfs(i + 1, path, cur + candidates[i])
+                path.pop()
 
-        if self.count[nums[i]] > 0:
-            cur.append(nums[i])
-            self.count[nums[i]] -= 1
-            self.backtrack(nums, target - nums[i], cur, i)
-            self.count[nums[i]] += 1
-            cur.pop()
-
-        self.backtrack(nums, target, cur, i + 1)
+        dfs(0, [], 0)
+        return res
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
