@@ -1,13 +1,22 @@
-class ParentGroups:
-    def __init__ (self, n):
-        self.n = n
-        self.count = n
-        self.parent = list(range(n))
+class DSU:
+    def __init__ (self, R, C):
+        self.parent = {
+                  (r, c):(r, c)
+                        for r in range(R)
+                        for c in range(C)
+                        }
+        self.size = {
+                    (r, c): 1
+                    for r in range(R)
+                    for c in range(C)
+                    }
     
-    def find(self, x):
-        while self.parent[x] != x:
-            x = self.parent[x]
-        return x
+    def find(self, node):
+        leader = node
+        if self.parent[node] != node:
+            leader = self.find(self.parent[node])
+            self.parent[node] = leader
+        return leader
     
     def union(self, a, b):
         root_a = self.find(a)
@@ -16,23 +25,22 @@ class ParentGroups:
         if root_a == root_b:
             return False
         
+        if self.size[root_a] < self.size[root_b]:
+            root_a, root_b = root_b, root_a
+        
         self.parent[root_b] = root_a
-        self.count -=1
-
+        self.size[root_a] += self.size[root_b]
         return True
-
 
 
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
-
         if not grid or not grid[0]:
             return 0
         
         R, C = len(grid), len(grid[0])
-        groups = ParentGroups(R*C)
+        g = DSU(R,C)
         islands = 0
-        waters = 0
 
         for r in range(R):
             for c in range(C):
@@ -41,18 +49,11 @@ class Solution:
                     for dr, dc in [(1,0), (0,1)]:
                         nr, nc = r+dr, c+dc
                         if nr < R and nc < C and grid[nr][nc] == "1":
-                            groups.union( r*C + c, nr*C + nc)
-                else:
-                    waters +=1
+                            if g.union((r,c), (nr,nc)):
+                                islands -=1
+                            
+        return islands
 
-        return groups.count - waters
-
-    
-        
-        return groups.count - num_water_cell
-
-
-        
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
