@@ -32,6 +32,7 @@ class Solution:
         R, C = len(grid), len(grid[0])
         groups = ParentGroups(R*C)
         islands = 0
+        waters = 0
 
         for r in range(R):
             for c in range(C):
@@ -40,10 +41,11 @@ class Solution:
                     for dr, dc in [(1,0), (0,1)]:
                         nr, nc = r+dr, c+dc
                         if nr < R and nc < C and grid[nr][nc] == "1":
-                            if groups.union( r*C + c, nr*C + nc):
-                                islands -=1
-        
-        return islands
+                            groups.union( r*C + c, nr*C + nc)
+                else:
+                    waters +=1
+
+        return groups.count - waters
 
     
         
