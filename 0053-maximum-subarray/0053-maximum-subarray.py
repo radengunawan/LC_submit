@@ -1,12 +1,10 @@
 class Solution:
     def maxSubArray(self, nums: List[int]) -> int:
-        maxSub, curSum = nums[0], 0
-        for num in nums:
-            if curSum < 0:
-                curSum = 0
-            curSum += num
-            maxSub = max(maxSub, curSum)
-        return maxSub
+        cur = best = nums[0]
+        for x in nums[1:]:
+            cur = max(x, cur+x)
+            best = max(best,cur)
+        return best
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
