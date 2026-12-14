@@ -1,27 +1,13 @@
 class Solution:
     def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:
 
-        if len(points) == k:
-            return points
-
-        h = [ (-(x*x+y*y),x,y) for x, y in points]
-        heapq.heapify(h)
-
-        while len(h) > k:
-            heapq.heappop(h)
+        h_max = []
+        for x,y in points:
+            heapq.heappush(h_max, (-(x*x+y*y), x, y))
+            if len(h_max) > k:
+                heapq.heappop(h_max)
         
-        return [[x,y] for _,x,y in h]
-
-
-        # for x,y in points:
-        #     dist = -(x*x + y*y)
-        #     if len(h) < k:
-        #         heapq.heappush(h, (dist, x,y))
-        #     else:
-        #         heapq.heappushpop(h, (dist, x,y))
-        
-        # return [[x,y] for _,x,y in h]
-
+        return [[x,y] for _,x,y in h_max]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
