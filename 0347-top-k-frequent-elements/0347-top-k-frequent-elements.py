@@ -1,16 +1,18 @@
+from collections import Counter
+
 class Solution:
     def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        # Recog: top k frequent: keep best k by count. min heap w size k
-        # return the heap w size k
 
-        counts = Counter(nums)
-        h = []
-        for number, frequency in counts.items():
-            heapq.heappush(h,(frequency, number))
-            if len(h) > k:
-                heapq.heappop(h)
+        freq_table = Counter(nums)
+        heap_min = []
+
+        for number, frequency in freq_table.items():
+            heapq.heappush(heap_min, (frequency, number))
+            if len(heap_min) > k:
+                heapq.heappop(heap_min)
         
-        return [number for frequency, number in h]
+        return [number for freq, number in heap_min]
+   
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
