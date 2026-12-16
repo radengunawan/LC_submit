@@ -1,20 +1,21 @@
 class Solution:
     def lastStoneWeight(self, stones: List[int]) -> int:
-        # max-heap
         if len(stones) == 1:
             return stones[0]
 
-        h = [-s for s in stones]
-        heapq.heapify(h)
+        # two heaviest stones: MAX-Heap
+        max_heap = [-stone for stone in stones]
+        heapq.heapify(max_heap)
 
-        while len(h) > 1:
-            a = -heapq.heappop(h)
-            b = -heapq.heappop(h)
-            c = a - b
-            if c > 0:
-                heapq.heappush(h,-c)
+        while len(max_heap) > 1:
+            y = - heapq.heappop(max_heap)
+            x = - heapq.heappop(max_heap)
+            z = y - x
+            if z > 0:
+                heapq.heappush(max_heap, -z)
         
-        return -h[0] if h else 0
+        return -max_heap[0] if max_heap else 0
+
 
 
 # Synced seamlessly with LeetHub Pro
