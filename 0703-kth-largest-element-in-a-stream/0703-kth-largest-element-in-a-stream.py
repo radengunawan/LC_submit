@@ -2,15 +2,15 @@ class KthLargest:
 
     def __init__(self, k: int, nums: list[int]):
         self.k = k
-        self.h = []
+        self.heap = []
         for num in nums:
             self.add(num)
-        
+
     def add(self, val: int) -> int:
-        heapq.heappush(self.h, val)
-        if len(self.h) > self.k:
-            heapq.heappop(self.h)
-        return self.h[0]        
+        heapq.heappush(self.heap, val)
+        if len(self.heap) > self.k:
+            heapq.heappop(self.heap)
+        return self.heap[0]
 
 
 # Your KthLargest object will be instantiated and called as such:
