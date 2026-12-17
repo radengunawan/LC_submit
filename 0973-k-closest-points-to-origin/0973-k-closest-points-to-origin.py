@@ -3,13 +3,16 @@ class Solution:
         # keep small distance inside a heap: MAX HEAP with capped k
         # push one by one better than heapify
 
-        max_heap = []
-        for x,y in points:
-            heapq.heappush(max_heap,(-(x**2+y**2),x,y))
-            if len(max_heap) > k:
-                heapq.heappop(max_heap)
+        heap_max = []
         
-        return [s[1:] for s in max_heap]
+        for x,y in points:
+            distance = x**2 + y**2
+            heapq.heappush(heap_max, (-distance,x,y))
+            if len(heap_max) > k:
+                heapq.heappop(heap_max)
+        
+        return [b[1:] for b in heap_max]
+
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
