@@ -1,13 +1,16 @@
 class Solution:
     def findKthLargest(self, nums: List[int], k: int) -> int:
 
-        h = []
+        # normal heap (min heap)
+        # capped K, return heap[0]
+        
+        min_heap = []
         for num in nums:
-            heapq.heappush(h,num)
-            if len(h) > k:
-                heapq.heappop(h)
-
-        return h[0]
+            heapq.heappush(min_heap, num)
+            if len(min_heap) > k:
+                heapq.heappop(min_heap)
+        
+        return min_heap[0]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
