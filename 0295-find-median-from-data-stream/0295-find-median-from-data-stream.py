@@ -1,24 +1,28 @@
 class MedianFinder:
     def __init__(self):
-        self.lo = []
-        self.hi = []
-        
+        # two heaps, large, small, minheap, maxheap
+        # heaps should be equal size
+        self.small, self.large = [], []
+
     def addNum(self, num: int) -> None:
-        # push into hi, then move hi's smallest to lo
-        heapq.heappush(self.lo, -heapq.heappushpop(self.hi, num))
-        # rebalance so hi is never smaller than lo
-        if len(self.lo) > len(self.hi):
-            heapq.heappush(self.hi, -heapq.heappop(self.lo))      
+        if self.large and num > self.large[0]:
+            heapq.heappush(self.large, num)
+        else:
+            heapq.heappush(self.small, -1 * num)
+
+        if len(self.small) > len(self.large) + 1:
+            val = -1 * heapq.heappop(self.small)
+            heapq.heappush(self.large, val)
+        if len(self.large) > len(self.small) + 1:
+            val = heapq.heappop(self.large)
+            heapq.heappush(self.small, -1 * val)
 
     def findMedian(self) -> float:
-        if len(self.lo) < len(self.hi):
-            return self.hi[0]
-        return (-self.lo[0] + self.hi[0]) / 2
-        
-# Your MedianFinder object will be instantiated and called as such:
-# obj = MedianFinder()
-# obj.addNum(num)
-# param_2 = obj.findMedian()
+        if len(self.small) > len(self.large):
+            return -1 * self.small[0]
+        elif len(self.large) > len(self.small):
+            return self.large[0]
+        return (-1 * self.small[0] + self.large[0]) / 2.0
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
