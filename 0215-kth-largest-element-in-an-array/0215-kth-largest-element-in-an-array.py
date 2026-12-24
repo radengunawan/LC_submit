@@ -6,9 +6,10 @@ class Solution:
         
         min_heap = []
         for num in nums:
-            heapq.heappush(min_heap, num)
-            if len(min_heap) > k:
-                heapq.heappop(min_heap)
+            if len(min_heap) < k:
+                heapq.heappush(min_heap, num)
+            else:
+                heapq.heappushpop(min_heap, num)
         
         return min_heap[0]
 
