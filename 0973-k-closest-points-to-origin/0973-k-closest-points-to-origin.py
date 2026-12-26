@@ -1,7 +1,8 @@
 class Solution:
     def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
 
-        # closest = smallest = keep k smallest = max_heap
+        # heap with SMALLEST distance: MAX HEAP
+        # no need entire point, keep heap w size k
 
         max_heap = []
 
@@ -10,7 +11,7 @@ class Solution:
             if len(max_heap) > k:
                 heapq.heappop(max_heap)
         
-        return [b[1:] for b in max_heap]
+        return [[x,y] for _,x,y in max_heap]
         
 
 # Synced seamlessly with LeetHub Pro
