@@ -1,15 +1,15 @@
 class Solution:
     def findKthLargest(self, nums: List[int], k: int) -> int:
 
-        # normal heap (min heap)
-        # capped K, return heap[0]
-        
+        # a heap that keep k largest, return kth: min heap(normal PY heap)
+        # need heapify? no, push one by one
+
         min_heap = []
+
         for num in nums:
-            if len(min_heap) < k:
-                heapq.heappush(min_heap, num)
-            else:
-                heapq.heappushpop(min_heap, num)
+            heapq.heappush(min_heap, num)
+            if len(min_heap) > k:
+                heapq.heappop(min_heap)
         
         return min_heap[0]
 
