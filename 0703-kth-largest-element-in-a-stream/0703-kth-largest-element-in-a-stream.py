@@ -5,13 +5,16 @@ class KthLargest:
         self.heap_normal = []
         for num in nums:
             self.add(num)
-
+        
     def add(self, val: int) -> int:
-        heapq.heappush(self.heap_normal, val)
-        if len(self.heap_normal) > self.k:
-            heapq.heappop(self.heap_normal)
+        if len(self.heap_normal) < self.k:
+            heapq.heappush(self.heap_normal, val)
+        else:
+            heapq.heappushpop(self.heap_normal, val)
+        
         return self.heap_normal[0]
         
+
 # Your KthLargest object will be instantiated and called as such:
 # obj = KthLargest(k, nums)
 # param_1 = obj.add(val)
