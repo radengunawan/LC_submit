@@ -1,17 +1,17 @@
 class Solution:
     def findKthLargest(self, nums: list[int], k: int) -> int:
-        # heapify? no, need capped heap, push one by one or heappushpop
-        # largest element heap: kick min / normal heap
         # no sorting
-
-        normal_heap = []
+        # kth largest: heap w size k
+        # keep large value: normal heap
+        # heapify? no, we keep heap size k, heapushpop
+        heapmin_capped = []
         for num in nums:
-            heapq.heappush(normal_heap, num)
-            if len(normal_heap) > k:
-                heapq.heappop(normal_heap)
+            if len(heapmin_capped) < k:
+                heapq.heappush(heapmin_capped, num)
+            else:
+                heapq.heappushpop(heapmin_capped, num)
         
-        return normal_heap[0]
-        
+        return heapmin_capped[0]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
