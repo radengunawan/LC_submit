@@ -1,15 +1,15 @@
 class Solution:
     def kClosest(self, points: list[list[int]], k: int) -> list[list[int]]:
-        # return k closest / smallest distance to origin: max heap
-        # capped k-sized heap, kick biggest
-        h_max = []
-
+        # closest = smallest = max heap w size k
+        # heapify? no
+        maxheap = []
         for x,y in points:
-            heapq.heappush(h_max,(-(x**2+y**2),x,y))
-            if len(h_max) > k:
-                heapq.heappop(h_max)
+            if len(maxheap) < k:
+                heapq.heappush(maxheap,(-(x**2+y**2),x,y))
+            else:
+                heapq.heappushpop(maxheap,(-(x**2+y**2),x,y))
         
-        return [[x,y] for d,x,y in h_max] 
+        return [[x,y] for _,x,y in maxheap]
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
