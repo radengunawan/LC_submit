@@ -1,17 +1,26 @@
 class Solution:
-    def twoSum(self, numbers: List[int], target: int) -> List[int]:
-        l, r = 0, len(numbers) - 1
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        # two pointers method
+        
+        L, R = 0, len(numbers) - 1
+        curSum = numbers[L] + numbers[R]
 
-        while l < r:
-            curSum = numbers[l] + numbers[r]
+        if curSum == target:
+            return [L+1, R+1]
+
+        while L < R:
+            curSum = numbers[L] + numbers[R]
 
             if curSum > target:
-                r -= 1
+                R -=1
             elif curSum < target:
-                l += 1
+                L +=1
             else:
-                return [l + 1, r + 1]
+                return [L+1, R+1]
+        
         return []
+            
+        
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
