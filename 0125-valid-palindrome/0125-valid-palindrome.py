@@ -1,26 +1,28 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
+        # two pointer method, compare each side, move both inward
+        # skip non alpha char, like space, special char, etc
         L, R = 0, len(s) - 1
 
+        # outer rule
         while L < R:
-            # Skipping non alphanum for left pointer
-            while L < R and not self.isGood(s[L]):
+            # skip non alpha char for left pointer
+            while L < R and not self.isAlpha(s[L]):
                 L +=1
-            # Skipping non alphanum for right pointer
-            while L < R and not self.isGood(s[R]):
+            while L < R and not self.isAlpha(s[R]):
                 R -=1
             if s[L].lower() != s[R].lower():
                 return False
-
-            L+=1; R-=1
-
+            L +=1; R-=1
+        
         return True
-
-
-    def isGood(self, c:str) -> bool:
-        return (ord('A') <= ord(c) <= ord('Z') or
-                ord('a') <= ord(c) <= ord('z') or
-                ord('0') <= ord(c) <= ord('9'))
+    
+    # helper function
+    def isAlpha (self, the_char):
+        return (ord('A') <= ord(the_char) <= ord ('Z') or
+                ord('a') <= ord(the_char) <= ord ('z') or
+                ord('0') <= ord(the_char) <= ord ('9')
+        )
         
 
 # Synced seamlessly with LeetHub Pro
