@@ -1,31 +1,31 @@
 class MedianFinder:
 
     def __init__(self):
-        self.large = [] # normal heap, push positiv, pop +;  peek the MIN from BIG group
-        self.small = [] # tweaked heap, push neg., pop neg.; peek the MAX from SMALL group
-
-    def addNum(self, num: int) -> None:
-        # adding step
-        if self.large and num > self.large[0]:
-            heapq.heappush(self.large, num)
-        else:
-            heapq.heappush(self.small, -num)
+        self.heap_small = [] # MAX Heap (KICK MAX), keep small, push negative, pop negative 
+        self.heap_large = [] # MIN Heap (KICK MIN), keep large, push normal, pop normal
         
-        # rebalancing step
-        if len(self.small) > len(self.large) + 1:
-            val = -heapq.heappop(self.small)
-            heapq.heappush(self.large, val)
-        if len(self.large) > len(self.small) + 1:
-            val = heapq.heappop(self.large)
-            heapq.heappush(self.small, -val)
+    def addNum(self, num: int) -> None:
+        # insert first, rebalance later
+        if self.heap_large and num > self.heap_large[0]:
+            heapq.heappush(self.heap_large, num)
+        else:
+            heapq.heappush(self.heap_small, -num)
+        
+        # rebalance step
+        if len(self.heap_small) > len(self.heap_large) + 1:
+            val = -heapq.heappop(self.heap_small)
+            heapq.heappush(self.heap_large,val)
+        if len(self.heap_large) > len(self.heap_small) + 1:
+            val = heapq.heappop(self.heap_large)
+            heapq.heappush(self.heap_small, -val)  
 
     def findMedian(self) -> float:
-        if len(self.small) > len(self.large):
-            return -self.small[0]
-        elif len(self.small) < len(self.large):
-            return self.large[0]
+        if len(self.heap_small) > len(self.heap_large):
+            return -self.heap_small[0]
+        elif len(self.heap_small) < len(self.heap_large):
+            return self.heap_large[0]
         else:
-            return (-self.small[0] + self.large[0])/2.0
+            return (-self.heap_small[0] + self.heap_large[0])/2.0
         
 
 
