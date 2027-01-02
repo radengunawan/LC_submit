@@ -3,12 +3,13 @@ class Solution:
         """
         Do not return anything, modify s in-place instead.
         """
-        # Two pointers method: reverse both end
-        # move inwards
+        # Put two pointers at opposite ends, then swap
         L, R = 0, len(s) - 1
 
         while L < R:
+            # swap:
             s[L], s[R] = s[R], s[L]
+            # move pointers inward:
             L +=1
             R -=1
         
