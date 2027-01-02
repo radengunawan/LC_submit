@@ -2,18 +2,16 @@ class KthLargest:
 
     def __init__(self, k: int, nums: list[int]):
         self.k = k
-        self.h_normal = []
+        self.h = []
         for num in nums:
             self.add(num)
         
-
     def add(self, val: int) -> int:
-        if len(self.h_normal) < self.k:
-            heapq.heappush(self.h_normal, val)
-        else:
-            heapq.heappushpop(self.h_normal, val)
+        heapq.heappush(self.h, val)
+        if len(self.h) > self.k:
+            heapq.heappop(self.h)
         
-        return self.h_normal[0]
+        return self.h[0]
         
 
 
