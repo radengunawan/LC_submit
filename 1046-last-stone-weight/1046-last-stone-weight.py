@@ -1,19 +1,18 @@
 class Solution:
     def lastStoneWeight(self, stones: list[int]) -> int:
-        # always pop 2 heaviest stones: max heap: push negative, pop negative
-        # heapify? yes, no need to cap heap size
+        # always pop 2 heaviest: max heap, push neg, pop neg
+        # heapify? yes
+        max_heap = [-s for s in stones]
+        heapq.heapify(max_heap)
 
-        h_max = [-s for s in stones]
-        heapq.heapify(h_max)
-
-        while len(h_max) > 1:
-            y = -heapq.heappop(h_max)
-            x = -heapq.heappop(h_max)
+        while len(max_heap) > 1:
+            y = -heapq.heappop(max_heap)
+            x = -heapq.heappop(max_heap)
 
             if (y-x):
-                heapq.heappush(h_max, -(y-x))
+                heapq.heappush(max_heap, -(y-x))
         
-        return -h_max[0] if h_max else 0
+        return -max_heap[0] if max_heap else 0
         
 
 # Synced seamlessly with LeetHub Pro
