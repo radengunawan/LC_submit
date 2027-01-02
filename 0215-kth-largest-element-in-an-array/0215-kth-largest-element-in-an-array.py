@@ -1,16 +1,16 @@
 class Solution:
     def findKthLargest(self, nums: list[int], k: int) -> int:
-        # kth largest from array, no sorting
-        # heap, keep largest: normal heap, push positive, pop positive
-        # heapify? no, heap with k-sized
-
-        h_normal = []
+        # kth largest in sorted order
+        # heap with size k, keep large values: normal/min heap, peek the top
+        # heapify? no, push one by one and pop
+        heap_min = []
         for num in nums:
-            heapq.heappush(h_normal, num)
-            if len(h_normal) > k:
-                heapq.heappop(h_normal)
+            if len(heap_min) < k:
+                heapq.heappush(heap_min, num)
+            else:
+                heapq.heappushpop(heap_min, num)
         
-        return h_normal[0]
+        return heap_min[0]
         
 
 # Synced seamlessly with LeetHub Pro
